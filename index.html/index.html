@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Apresentação do Projeto </title>
+  <meta name="description" content="Template responsivo para apresentar projetos com área para mapa mental." />
+  <style>
+
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa4b2; --accent:#6ee7b7; --glass: rgba(255,255,255,0.04);
+      --max-width:1100px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#081022 0%, #071025 60%);color:#e6eef6;min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:28px}
+    .wrap{width:100%;max-width:var(--max-width)}
+
+    header{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-bottom:18px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#60a5fa);display:flex;align-items:center;justify-content:center;font-weight:700;color:#042;box-shadow:0 6px 18px rgba(6,10,20,0.6)}
+    h1{font-size:18px;margin:0}
+    .subtitle{color:var(--muted);font-size:13px}
+
+    .main{display:grid;grid-template-columns: 260px 1fr;gap:18px}
+
+    /* sidebar */
+    nav.sidebar{position:sticky;top:28px;height:calc(100vh - 56px);padding:16px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));backdrop-filter: blur(6px);box-shadow: 0 6px 24px rgba(2,6,23,0.6)}
+    nav ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+    nav a{display:block;padding:10px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:14px}
+    nav a.active, nav a:hover{background:var(--glass);color:var(--accent)}
+
+    /* content */
+    .content{padding:18px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));min-height:60vh;box-shadow:0 8px 32px rgba(2,6,23,0.6)}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .card{background:rgba(255,255,255,0.02);padding:16px;border-radius:12px}
+    .card h2{margin:0 0 8px 0;font-size:16px}
+    .muted{color:var(--muted);font-size:13px}
+
+    .big{grid-column:1/ -1;padding:18px}
+
+    .controls{display:flex;gap:8px;align-items:center}
+    .btn{background:linear-gradient(90deg,#14324a,#0f2b45);border:1px solid rgba(255,255,255,0.04);padding:8px 12px;border-radius:10px;color:#e6eef6;text-decoration:none;cursor:pointer;font-weight:600}
+    .btn.ghost{background:transparent;border:1px dashed rgba(255,255,255,0.04);color:var(--muted);font-weight:500}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#60a5fa);color:#042;border:none}
+
+    /* mindmap modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(4,8,16,0.6);z-index:60}
+    .modal.open{display:flex}
+    .modal .frame{width:min(1100px,95%);height:min(720px,86%);background:#fff;border-radius:12px;overflow:hidden}
+    .modal .frame iframe{width:100%;height:100%;border:0}
+
+    /* presentation view */
+    .slide{display:none}
+    .slide.active{display:block}
+    .slide h3{margin:0;color:#041627}
+    .present-mode .wrap{max-width:1200px}
+    .present-mode nav.sidebar{display:none}
+    .present-mode header{display:none}
+
+    /* responsiveness */
+    @media (max-width:900px){
+      .main{grid-template-columns:1fr}
+      nav.sidebar{position:relative;height:auto}
+      .grid{grid-template-columns:1fr}
+    }
+
+    @media (max-width:420px){
+      .logo{width:44px;height:44px}
+      h1{font-size:16px}
+      .card{padding:12px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="app">
+    <header>
+      <div class="brand">
+        <div class="logo">P</div>
+        <div>
+          <h1>Planejamento do Gestor de Informação</h1>
+          <div class="subtitle">Desenvolvimento do projeto</div>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="btn ghost" id="openMind">Mostrar mapa mental</button>
+        <button class="btn" id="presentBtn">Modo Apresentação</button>
+      </div>
+    </header>
+
+    <div class="main">
+      <nav class="sidebar" aria-label="Menu lateral">
+        <ul>
+          <li><a href="#Mercado Atual" class="active" data-target="Mercado Atual">Mercado Atual</a></li>
+          <li><a href="#Inteligencia Artificial" data-target="Inteligencia Artificial">Inteligencia Artificial</a></li>
+          <li><a href="#Segurança da Informação (Cybersegurança)" data-target="Segurança da Informação (Cybersegurança)">Segurança da Informação (Cybersegurança)</a></li>
+          <li><a href="#cronograma" data-target="cronograma">Cronograma</a></li>
+          <li><a href="#PLANEJAMENTO DE ATUAÇÃO PROFISSIONAL" data-target="PLANEJAMENTO DE ATUAÇÃO PROFISSIONAL">PLANEJAMENTO DE ATUAÇÃO PROFISSIONAL</a></li>
+          <li><a href="#apresentacao" data-target="apresentacao">Slides</a></li>
+        </ul>
+      </nav>
+
+      <main class="content">
+        <section id="Mercado Atual" class="card big">
+          <h3>Mercado Atual</h3>
+          <p class="muted">
+            A análise do mercado é o ponto de partida para qualquer planejamento de carreira. Segundo o Integrasul, o papel do gestor de informação torna-se fundamental para as empresas devido ao seu manuseio com os dados gerados pelos clientes e funcionários dentro de sua organização, otimizando as informações geradas para elevar as instituições para outro patamar de competitividade e eficiência. 
+            <br>
+            Para o gestor da informação, isso significa observar os setores que mais valorizam a informação como ativo estratégico, acarretando na inexistência de uma carreira específica, pois o mercado atual necessita desses profissionais distintos, tendo em vista a demanda crescente da tecnologia. Por exemplo, áreas como a da saúde, educação, jurídico e setor público. Esses segmentos vêm demandando cada vez mais profissionais capazes de estruturar, analisar, gerir, aplicar dados de forma eficiente e bem estruturada.
+            <br>
+            <br>
+            Dessa forma é fundamental acompanhar as inovações tecnológicas que impactam diretamente nessa profissão, como:
+            <br>
+            -Inteligência Artificial;
+            <br>
+            -Segurança da Informação (Cybersegurança)
+            <br>
+            -Blockchain;
+            <br>
+            -Big Data;
+            <br>
+            -Principalmente, a Lei Geral de Proteção de Dados (LGPD).
+          </p>
+        </section>
+
+        <br>
+
+        <div class="grid">
+          <div class="card">
+            <h2>Inteligencia Artificial</h2>
+            <p class="muted">A Inteligência Artificial (IA) é a área da tecnologia que cria sistemas capazes de simular comportamentos humanos como aprender, reconhecer padrões e tomar decisões.</p>
+          </div>
+
+          <div class="card">
+            <h2>Segurança da Informação (Cybersegurança)</h2>
+            <p class="muted">
+             Cibersegurança é o conjunto de práticas e tecnologias que protegem sistemas, redes e dados contra ataques, acessos não autorizados, vazamentos e fraudes. Em outras palavras, é como se fosse o alarme, a fechadura e a câmera de vigilância do ambiente digital. 
+             <br>
+             Com a quantidade de informações circulando pela internet, a cibersegurança se tornou essencial para empresas, governos e até usuários comuns. Profissionais da área atuam como verdadeiros guardiões dos dados, prevenindo ataques e garantindo a integridade das informações.
+            </p>
+          </div>
+
+          <div class="card">
+            <h2>Lei Geral de Proteção de Dados (LGPD)</h2>
+            <p class="muted">
+              A Lei Geral de Proteção de Dados (LGPD) é uma legislação brasileira que estabelece regras sobre como os dados pessoais devem ser coletados, armazenados e utilizados por empresas e instituições.
+              <br>
+              - Essa lei garante ao cidadão o direito de saber:
+              <br>
+              - Quais dados estão sendo coletados sobre ele;
+              <br>
+              - Para que estão sendo usados;
+              <br>
+              - E se deseja ou não autorizar esse uso.
+              <br>
+              Um exemplo comum são os cookies dos sites: sabe quando você entra em uma página e aparece um aviso pedindo permissão para usar cookies? Esses cookies coletam dados sobre seu comportamento, 
+              como os produtos que você visualizou ou os links que clicou. 
+              Com a LGPD, os usuários passam a ter maior controle sobre suas informações, exigindo que o site informe isso claramente ao usuário e peça a autorização antes de ativá-los. 
+              Já as organizações precisam agir com mais responsabilidade e transparência. 
+              Saber aplicar a LGPD é uma habilidade indispensável para profissionais que lidam com gestão de dados.
+              <br>
+            </p>
+          </div>
+
+          <div class="card">
+            <h2>PLANEJAMENTO DE ATUAÇÃO PROFISSIONAL</h2>
+            <p class="muted">
+              Nos primeiros anos da formação, os principais objetivos profissionais envolvem o desenvolvimento de uma base teórica e técnica consistente. Isso inclui o domínio de conceitos como organização da informação, modelagem de dados, visualização de informações, fundamentos de banco de dados, sistemas de recuperação da informação e metodologias de classificação.
+              <br>
+              Durante esse tempo, é recomendado que o aluno procure familiaridade com ferramentas práticas tais como planilhas avançadas, softwares de visualização de dados (como o Power BI), linguagens de consulta (como SQL) e sistemas de gestão documental. A fazer estágios, trabalhos de pesquisa ou atividades de extensão pode trazer experiências concretas que mantêm o aprendizado vinculado à aplicação. Montagem de um portfólio com projetos de curto curso como a criação de fluxos de informações, análise de dados dentro de organizações de conjunto ou elaboração de relatórios interativos serve para demonstrar suas habilidades e entender melhor sua área de curiosidade dentro do domínio da informação.
+              <br>
+              No médio prazo, o interesse se projeta para atuação profissional mais aprofundada e estratégica. Comum é que o estudante, agora em nível mais avançado ou já formado, comece a adicioná-las às equipes que trabalham diretamente com processos informacionais, inteligência de negócios, curadoria de dados ou arquitetura da informação. A especialização nas áreas de gestão de dados, análise de comportamento informacional, políticas de segurança e organização do conhecimento se converte em diferencial competitivo.
+              <br>
+              Agora, o profissional também pode buscar certificações e continuar desenvolvendo habilidades em análise crítica, comunicação refinada e uso de dados para apoio à decisão. É válido ainda desenvolver uma visão sistêmica das organizações, sabendo como a informação se circular, sendo valorizada e tendo impacto nos resultados e na inovação.
+              <br>
+              Com base nesses tipos de experiências, passa a ser possível desempenhar funções mais técnica ou analítica, como analista de informações, consultor informacional, analista de inteligência ou gestor de processos documentais. Em grande parte dos casos, o profissional também é solicitado a se servir como ponte entre a área técnica e as áreas estratégicas da organização, facilitando o uso eficaz da informação por várias equipes.
+              <br>
+            </p>
+          </div>
+
+          <div class="card big" id="apresentacao">
+            <h2> Cronograma / Metas do grupo</h2>
+            <p class="muted">Use os slides abaixo para preparar sua fala. Clique em "Modo Apresentação" para exibir em tela cheia.</p>
+
+            <div class="Cronograma">
+              <div class="slide active card" data-slide="1">
+                <h3 id="s1title">Cronograma da Equipe</h3>
+                <p class="muted">Cronograma de cada um da nossa equipe:</p> 
+
+                <a href="https://drive.google.com/drive/u/0/mobile/folders/1uLsWHnyDqaV3LJKzqlj88keBqNzDMwrB?usp=sharing" target="_blank" style="text-decoration: none;">
+                <button style="background: linear-gradient(45deg, #6a11cb, #2575fc);
+                 color: white;
+                 border: none;
+                 padding: 10px 20px;
+                 font-size: 16px;
+                 border-radius: 25px;
+                 cursor: pointer;
+                 transition: 0.3s;
+                 " onmouseover="this.style.transform='scale(1.05)'"onmouseout="this.style.transform='scale(1)'">
+                 Clique Aqui
+                </button>
+                </a>                         
+              </div>
+              
+              <div class="slide card" data-slide="2">
+                <h3 id="s2title">Metas do grupo</h3>
+                <p class="muted">Metas do grupo:</p>
+
+                <a href="https://docs.google.com/spreadsheets/d/19HExuShoZ_pMCdXdYqALS8ndGjSrn9q4uiq1lsQYCMo/edit?usp=gmail">
+                <button style="background: linear-gradient(45deg, #6a11cb, #2575fc);
+                 color: white;
+                 border: none;
+                 padding: 10px 20px;
+                 font-size: 16px;
+                 border-radius: 25px;
+                 cursor: pointer;
+                 transition: 0.3s;
+                 " onmouseover="this.style.transform='scale(1.05)'"onmouseout="this.style.transform='scale(1)'">
+                 Clique Aqui
+                </button>
+                </a>
+              </div>
+
+              <div class="slide card" data-slide="3">
+                <h3 id="s3title">Mapa mental</h3>
+                <p class="muted">Mapa mental do projeto:</p>
+
+                 <a href="https://www.exemplo.com" target="_blank" style="text-decoration: none;">
+                <button style="background: linear-gradient(45deg, #6a11cb, #2575fc);
+                 color: white;
+                 border: none;
+                 padding: 10px 20px;
+                 font-size: 16px;
+                 border-radius: 25px;
+                 cursor: pointer;
+                 transition: 0.3s;
+                 " onmouseover="this.style.transform='scale(1.05)'"onmouseout="this.style.transform='scale(1)'">
+                 Clique Aqui
+                </button>
+                </a>
+              </div>
+
+              <div style="margin-top:12px;display:flex;gap:8px">
+                <button class="btn" id="prevSlide">Anterior</button>
+                <button class="btn" id="nextSlide">Próximo</button>
+                <button class="btn primary" id="exportPDF">Exportar para PDF</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+
+    <!-- modal para mapa mental -->
+    <div id="mindModal" class="modal" aria-hidden="true">
+      <div class="frame" role="dialog" aria-label="Mapa Mental">
+        <!--
+          SUBSTITUA o valor do atributo src pelo link do seu mapa mental (ex: https://mm.tt/abcd1234 ou link do Miro / MindMeister / Mural etc).
+          Se preferir, cole o URL no campo abaixo e clique em "Abrir mapa".
+        -->
+        <iframe id="mindFrame" src="about:blank"></iframe>
+      </div>
+    </div>
+
+    <div style="margin-top:12px;color:var(--muted);font-size:13px">Dica: substitua o <code>src</code> do iframe pelo link do seu mapa mental ou use o campo de edição. Use o botão "Exportar para PDF" para gerar uma versão para impressão.</div>
+  </div>
+
+  <script>
+    // Navegação lateral
+    document.querySelectorAll('nav a').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        e.preventDefault();
+        document.querySelectorAll('nav a').forEach(x=>x.classList.remove('active'));
+        a.classList.add('active');
+        const target = document.getElementById(a.dataset.target);
+        if(target) target.scrollIntoView({behavior:'smooth',block:'center'});
+      })
+    })
+
+    // Modal mapa mental
+    const modal = document.getElementById('mindModal');
+    const frame = document.getElementById('mindFrame');
+    document.getElementById('openMind').addEventListener('click', ()=>{
+      // prompt para inserir url do mapa mental
+      const url = prompt('Cole aqui o link do seu mapa mental (ex: https://mm.tt/xxxx ou link do Miro):');
+      if(url){
+        // para maior segurança, aceita apenas urls que começam com http
+        if(/^https?:\/\//i.test(url)){
+          frame.src = url;
+          modal.classList.add('open');
+          modal.setAttribute('aria-hidden','false');
+        } else alert('URL inválida. Comece com http:// ou https://');
+      }
+    })
+    // fechar modal ao clicar fora
+    modal.addEventListener('click',(e)=>{ if(e.target===modal){ frame.src='about:blank'; modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); }})
+
+    // Slides simples
+    let current = 0;
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    function showSlide(i){ slides.forEach(s=>s.classList.remove('active')); slides[i].classList.add('active'); }
+    document.getElementById('nextSlide').addEventListener('click', ()=>{ current = (current+1)%slides.length; showSlide(current); })
+    document.getElementById('prevSlide').addEventListener('click', ()=>{ current = (current-1+slides.length)%slides.length; showSlide(current); })
+
+    // modo apresentação (full-screen simplificado)
+    const presentBtn = document.getElementById('presentBtn');
+    presentBtn.addEventListener('click', ()=>{
+      document.body.classList.toggle('present-mode');
+      // if entering present mode, go full screen if possível
+      if(document.body.classList.contains('present-mode')){
+        const el = document.documentElement;
+        if(el.requestFullscreen) el.requestFullscreen();
+      } else {
+        if(document.exitFullscreen) document.exitFullscreen();
+      }
+    })
+
+    // exportar para PDF (ativa a impressão)
+    document.getElementById('exportPDF').addEventListener('click', ()=>{
+      // colocar só a área de apresentação para impressão
+      window.print();
+    })
+
+    // Permitir edição rápida dos títulos dos slides a partir dos campos principais
+    const syncFields = ()=>{
+      const resumo = document.getElementById('txtResumo').value.trim();
+      document.getElementById('s2title').textContent = resumo? (resumo.slice(0,60)+'...') : 'Problema';
+      document.getElementById('s3title').textContent = document.getElementById('txtMetodo').value.trim() || 'Solução';
+      document.getElementById('s1title').textContent = document.getElementById('txtObjetivos').value.split('\n')[0] || 'Título e equipe';
+    }
+    ['txtResumo','txtMetodo','txtObjetivos'].forEach(id=>document.getElementById(id).addEventListener('input', syncFields));
+
+    // keyboard for slides
+    document.addEventListener('keydown',(e)=>{
+      if(e.key==='ArrowRight') document.getElementById('nextSlide').click();
+      if(e.key==='ArrowLeft') document.getElementById('prevSlide').click();
+      if(e.key==='Escape'){
+        if(document.body.classList.contains('present-mode')) presentBtn.click();
+        if(modal.classList.contains('open')){ modal.classList.remove('open'); frame.src='about:blank'; modal.setAttribute('aria-hidden','true'); }
+      }
+    })
+  </script>
+</body>
+</html>
